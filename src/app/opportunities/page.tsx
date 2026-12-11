@@ -14,7 +14,7 @@ export default function OpportunitiesPage() {
   const avgPayback = Math.round(sites.reduce((a, s) => a + finance(s).paybackMonths, 0) / sites.length);
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Investment opportunities</p>
+      <p className="text-xs font-bold uppercase tracking-widest text-gold">Investment opportunities</p>
       <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Projects ready for evaluation, funding or contracting</h1>
       <p className="mt-1 max-w-3xl text-sm text-muted">
         Every detected risk becomes an opportunity card linking government, qualified companies and investors. Figures are

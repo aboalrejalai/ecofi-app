@@ -34,7 +34,8 @@ source of truth for every screen. Annual benefit = avoided loss + revenue − O&
 
 - Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript
 - Tailwind CSS v4
-- Leaflet + react-leaflet (client-only), Esri World Imagery tiles
+- Leaflet (client-only, plain API), Esri World Imagery tiles
+- Poppins type and the Tatweer Hackathon palette (Ghaf navy, bone, dune gold, Ghaf green, sky teal, sunset copper)
 - Recharts for charts, lucide-react for icons
 - Anthropic TypeScript SDK for the optional live AI solution
 

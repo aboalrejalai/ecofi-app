@@ -1,0 +1,28 @@
+# Tatweer Hackathon 2026 · Track 1: Environment · Submission
+
+## GitHub repository
+
+`https://github.com/<owner>/ecofi-app` (fill in after the repository is published)
+
+## Your plan (English, max 2,000 characters)
+
+ECOFI (Eco + Finance) turns Al Dhafra's environmental risks into solutions and investment opportunities.
+
+What we protect: farm water and soil threatened by rising salinity, coastal waters and reefs threatened by pollution, and beaches and camping areas threatened by waste.
+
+How it works, in five steps:
+1. Detect: satellite indices, water and soil sensors, official data and field reports flag a risk early and score its severity from 0 to 100.
+2. Estimate loss: AI estimates the yearly cost of doing nothing (lost yield, extra pumping, clean-up, future restoration) and how fast it grows.
+3. Generate solution: the platform proposes the right treatment technology, timeline, cost and return, and the qualified companies that could deliver it.
+4. Investment opportunity: each verified problem becomes a one-page investment brief that government entities can review and companies and investors can join through transparent partnerships.
+5. Track impact: after delivery, ECOFI measures losses avoided, water saved and indicators against targets.
+
+Business model: ECOFI is a technology company, not a treatment company. It earns from government subscriptions, feasibility studies, project and KPI monitoring, company access to qualified opportunities, and impact verification.
+
+What is built: a working prototype with an interactive satellite map of 8 demo sites in Al Dhafra, a five-step analysis per site, a cost-of-inaction versus with-project projection, an AI solution generator, investment-opportunity cards with print-ready briefs, and an impact dashboard. Worked example (illustrative): Liwa farms lose AED 5.0M a year; a AED 3.0M project yields AED 3.6M a year in benefit, about a 10-month payback.
+
+Next steps: validate with real data from the relevant authorities for one challenge (Liwa salinity), confirm partners, run a pilot, then measure risks found, costs avoided and resources protected.
+
+## First piece of your work (a link we can open)
+
+The deployed prototype URL (fill in after deployment). The pitch deck is at `/pitch` on the same site.

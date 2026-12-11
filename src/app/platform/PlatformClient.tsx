@@ -72,7 +72,7 @@ export function PlatformClient({ sites }: { sites: Site[] }) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-teal">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-gold">
                     {selected.area} · {riskTypeMeta[selected.riskType].short}
                   </p>
                   <p className="truncate text-base font-extrabold text-ink">{selected.name}</p>
@@ -105,13 +105,13 @@ export function PlatformClient({ sites }: { sites: Site[] }) {
                 </div>
               </dl>
               {selected.riskType === "water_quality" && (
-                <p className="mt-2 rounded-lg bg-amber-soft px-2 py-1.5 text-xs font-medium text-[#7a4d07]">
+                <p className="mt-2 rounded-lg bg-amber-soft px-2 py-1.5 text-xs font-medium text-gold-ink">
                   Anomaly detected, field sampling needed.
                 </p>
               )}
               <Link
                 href={`/sites/${selected.id}`}
-                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-navy-2"
+                className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-4 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
               >
                 Open analysis <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>

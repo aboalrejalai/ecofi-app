@@ -21,6 +21,9 @@ import { SiteLocator } from "@/components/SiteLocator";
 import { SolutionGenerator } from "@/components/SolutionGenerator";
 import { InvestmentCard } from "@/components/OpportunityCard";
 
+// All sites are prerendered; params are read at the top of the page, so allow a blocking (per-site) shell.
+export const instant = false;
+
 export function generateStaticParams() {
   return sites.map((s) => ({ id: s.id }));
 }
@@ -37,7 +40,7 @@ export async function generateMetadata({ params }: PageProps<"/sites/[id]">): Pr
 
 const statusStyle = {
   critical: { bar: "bg-risk", text: "text-risk", label: "Critical" },
-  warning: { bar: "bg-amber", text: "text-[#8f5a06]", label: "Warning" },
+  warning: { bar: "bg-amber", text: "text-gold-ink", label: "Warning" },
   normal: { bar: "bg-teal", text: "text-sea", label: "Normal" },
 } as const;
 
@@ -58,7 +61,7 @@ export default async function SitePage({ params }: PageProps<"/sites/[id]">) {
           </Link>
           <div className="mt-3 flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">
+              <p className="text-xs font-bold uppercase tracking-widest text-gold">
                 Site analysis · {site.area}, Al Dhafra
               </p>
               <h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">{site.name}</h1>
@@ -104,7 +107,7 @@ export default async function SitePage({ params }: PageProps<"/sites/[id]">) {
                   ))}
                 </ul>
                 {isWater && (
-                  <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-soft px-3 py-2 text-sm font-medium text-[#7a4d07]">
+                  <p className="mt-4 flex items-start gap-2 rounded-xl bg-amber-soft px-3 py-2 text-sm font-medium text-gold-ink">
                     <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     Anomaly detected, field sampling needed to confirm the type and source of any pollutant. No source is
                     attributed.

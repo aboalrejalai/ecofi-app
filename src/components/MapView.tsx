@@ -1,9 +1,8 @@
 "use client";
 
 import "leaflet/dist/leaflet.css";
-import { useEffect, useMemo } from "react";
+import { useEffect, useRef } from "react";
 import L from "leaflet";
-import { MapContainer, Marker, TileLayer, Tooltip, useMap } from "react-leaflet";
 import type { Site } from "@/data/sites";
 import { severityColor } from "@/lib/ecofi";
 
@@ -22,14 +21,10 @@ function markerIcon(site: Site, selected: boolean) {
   });
 }
 
-function FlyTo({ site }: { site: Site | undefined }) {
-  const map = useMap();
-  useEffect(() => {
-    if (site) map.flyTo([site.lat, site.lng], 10, { duration: 1.1 });
-  }, [map, site]);
-  return null;
-}
-
+// Plain Leaflet instead of react-leaflet: with Cache Components, Next.js keeps visited routes
+// mounted inside <Activity> and re-runs their effects when the route is shown again. react-leaflet
+// keeps a stale map in context across that cycle and crashes ("reading 'appendChild'").
+// Here the map is created and destroyed by one effect, so every show gets a fresh, valid map.
 export default function MapView({
   sites,
   selectedId,
@@ -41,43 +36,77 @@ export default function MapView({
   onSelect: (id: string) => void;
   className?: string;
 }) {
-  const selected = useMemo(() => sites.find((s) => s.id === selectedId), [sites, selectedId]);
-  return (
-    <MapContainer
-      center={MAP_CENTER}
-      zoom={8}
-      minZoom={7}
-      maxZoom={16}
-      maxBounds={MAP_BOUNDS.pad(0.35)}
-      scrollWheelZoom
-      className={`ecofi-map h-full w-full ${className}`}
-    >
-      <TileLayer
-        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
-        attribution="Imagery © Esri"
-        maxZoom={18}
-      />
-      <TileLayer
-        url="https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"
-        maxZoom={18}
-        opacity={0.9}
-      />
-      {sites.map((s) => (
-        <Marker
-          key={s.id}
-          position={[s.lat, s.lng]}
-          icon={markerIcon(s, s.id === selectedId)}
-          zIndexOffset={s.id === selectedId ? 1000 : s.severity}
-          keyboard
-          title={s.name}
-          eventHandlers={{ click: () => onSelect(s.id) }}
-        >
-          <Tooltip direction="top" className="ecofi-tooltip" opacity={1}>
-            {s.name} · {s.severity}
-          </Tooltip>
-        </Marker>
-      ))}
-      <FlyTo site={selected} />
-    </MapContainer>
-  );
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const layerRef = useRef<L.LayerGroup | null>(null);
+  const onSelectRef = useRef(onSelect);
+
+  useEffect(() => {
+    onSelectRef.current = onSelect;
+  }, [onSelect]);
+
+  // Create the map once per mount and remove it fully on unmount / hide.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const map = L.map(el, {
+      center: MAP_CENTER,
+      zoom: 8,
+      minZoom: 7,
+      maxZoom: 16,
+      maxBounds: MAP_BOUNDS.pad(0.35),
+      scrollWheelZoom: true,
+    });
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", {
+      attribution: "Imagery © Esri",
+      maxZoom: 18,
+    }).addTo(map);
+    L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+      { maxZoom: 18, opacity: 0.9 },
+    ).addTo(map);
+    const layer = L.layerGroup().addTo(map);
+    mapRef.current = map;
+    layerRef.current = layer;
+
+    // Keep tiles correct if the container is resized (responsive layout, route re-shown).
+    const ro = new ResizeObserver(() => map.invalidateSize());
+    ro.observe(el);
+
+    return () => {
+      ro.disconnect();
+      map.remove();
+      mapRef.current = null;
+      layerRef.current = null;
+    };
+  }, []);
+
+  // Redraw markers when the visible sites or the selection change.
+  useEffect(() => {
+    const layer = layerRef.current;
+    if (!layer) return;
+    layer.clearLayers();
+    for (const s of sites) {
+      const selected = s.id === selectedId;
+      L.marker([s.lat, s.lng], {
+        icon: markerIcon(s, selected),
+        zIndexOffset: selected ? 1000 : s.severity,
+        keyboard: true,
+        title: s.name,
+        alt: s.name,
+      })
+        .bindTooltip(`${s.name} · ${s.severity}`, { direction: "top", className: "ecofi-tooltip", opacity: 1 })
+        .on("click", () => onSelectRef.current(s.id))
+        .addTo(layer);
+    }
+  }, [sites, selectedId]);
+
+  // Fly to the selected site.
+  useEffect(() => {
+    const map = mapRef.current;
+    const site = sites.find((s) => s.id === selectedId);
+    if (map && site) map.flyTo([site.lat, site.lng], 10, { duration: 1.1 });
+  }, [sites, selectedId]);
+
+  return <div ref={containerRef} className={`ecofi-map h-full w-full ${className}`} />;
 }

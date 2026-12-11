@@ -7,6 +7,9 @@ import { formatAED, formatM3, getSite, riskTypeMeta, stageLabel } from "@/lib/ec
 import { Logo } from "@/components/Logo";
 import { PrintButton } from "./PrintButton";
 
+// All sites are prerendered; params are read at the top of the page, so allow a blocking (per-site) shell.
+export const instant = false;
+
 export function generateStaticParams() {
   return sites.map((s) => ({ id: s.id }));
 }
@@ -54,7 +57,7 @@ export default async function BriefPage({ params }: PageProps<"/sites/[id]/brief
             <Logo />
           </div>
           <div className="text-right">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal">Investment brief</p>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-gold">Investment brief</p>
             <p className="text-xs text-muted">Illustrative demo · not an offer</p>
           </div>
         </header>
@@ -79,7 +82,7 @@ export default async function BriefPage({ params }: PageProps<"/sites/[id]/brief
             ["Annual loss today", formatAED(site.annualLossAED)],
           ].map(([k, v]) => (
             <div key={k} className="min-w-0">
-              <p className="text-[9px] font-bold uppercase tracking-wider text-teal-soft/80">{k}</p>
+              <p className="text-[9px] font-bold uppercase tracking-wider text-gold">{k}</p>
               <p className="tabular truncate text-base font-extrabold sm:text-lg">{v}</p>
             </div>
           ))}

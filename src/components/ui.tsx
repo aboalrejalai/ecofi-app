@@ -4,13 +4,13 @@ import type { Partner, Stage } from "@/data/sites";
 import { severityLevel, severityMeta, stageIndex, stageLabel, stageOrder } from "@/lib/ecofi";
 
 export function Card({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`rounded-2xl border border-sand-200 bg-white shadow-[0_1px_2px_rgba(10,26,40,0.04)] ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl border border-sand-200 bg-white shadow-[0_1px_3px_rgba(4,31,99,0.06)] ${className}`}>{children}</div>;
 }
 
 export function IllustrativeTag({ className = "", label = "Illustrative" }: { className?: string; label?: string }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full border border-amber/40 bg-amber-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#8f5a06] ${className}`}
+      className={`inline-flex items-center rounded-full border border-amber/40 bg-amber-soft px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-gold-ink ${className}`}
     >
       {label}
     </span>
@@ -36,7 +36,7 @@ export function KpiTile({
     sea: "bg-teal-soft text-sea",
     risk: "bg-risk-soft text-risk",
     palm: "bg-palm-soft text-palm",
-    amber: "bg-amber-soft text-[#8f5a06]",
+    amber: "bg-amber-soft text-gold-ink",
   } as const;
   return (
     <Card className="p-4 sm:p-5">
@@ -131,7 +131,7 @@ export function SeverityRing({ score, size = 132 }: { score: number; size?: numb
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`Severity score ${score} of 100`}>
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#ebe1cd" strokeWidth={stroke} />
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="#e2dacb" strokeWidth={stroke} />
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -170,11 +170,11 @@ export function SectionStep({
   return (
     <div id={id} className="flex scroll-mt-28 flex-wrap items-center justify-between gap-3">
       <div className="flex items-center gap-3">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-teal-soft">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-gold">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </span>
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal">Step {String(n).padStart(2, "0")}</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-gold">Step {String(n).padStart(2, "0")}</p>
           <h2 className="text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{title}</h2>
         </div>
       </div>

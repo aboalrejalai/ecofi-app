@@ -15,7 +15,7 @@ export default function PlatformPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Command map</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-gold">Command map</p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Al Dhafra environmental risks</h1>
           <p className="mt-1 text-sm text-muted">Select a site on the map or in the list to preview it, then open the full analysis.</p>
         </div>

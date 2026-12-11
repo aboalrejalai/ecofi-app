@@ -1,34 +1,43 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
+/* Tatweer Hackathon identity: Ghaf navy, bone and sand neutrals, dune gold, Ghaf green, sky teal, sunset copper. */
 @theme {
-  /* Sea / navy */
-  --color-ink: #0a1a28;
-  --color-navy: #0f2638;
-  --color-navy-2: #153349;
-  --color-sea: #0e5a66;
-  --color-sea-2: #11707c;
-  --color-teal: #13958f;
-  --color-teal-soft: #ddf3f1;
-  /* Sand neutrals */
-  --color-sand-50: #fbf8f2;
-  --color-sand-100: #f5efe3;
-  --color-sand-200: #ebe1cd;
-  --color-sand-300: #d9c9a8;
-  --color-sand-500: #a48d63;
-  --color-sand-700: #6e5c3d;
+  /* Navy (brand) */
+  --color-ink: #041f63;
+  --color-navy: #041f63;
+  --color-navy-2: #0c2f86;
+  /* Sky teal */
+  --color-sea: #0b7ea6;
+  --color-sea-2: #20b5e0;
+  --color-teal: #20b5e0;
+  --color-teal-soft: #e2f5fb;
+  /* Bone / sand neutrals */
+  --color-bone: #f6f3ec;
+  --color-hairline: #e2dacb;
+  --color-sand-50: #f6f3ec;
+  --color-sand-100: #efe9dc;
+  --color-sand-200: #e2dacb;
+  --color-sand-300: #d2c6ad;
+  --color-sand-500: #9c8c6c;
+  --color-sand-700: #6a5c40;
+  /* Brand accents */
+  --color-gold: #eca336;
+  --color-gold-ink: #8a5a0c;
+  --color-green: #4dc373;
+  --color-copper: #c26a3c;
   /* Signals */
-  --color-palm: #3a8a4f;
-  --color-palm-soft: #e3f1e5;
-  --color-amber: #d98a12;
-  --color-amber-soft: #fcf0da;
-  --color-risk: #c8402f;
-  --color-risk-soft: #fbe7e3;
+  --color-palm: #2f9e5b;
+  --color-palm-soft: #e3f6ea;
+  --color-amber: #eca336;
+  --color-amber-soft: #fcf1dc;
+  --color-risk: #c26a3c;
+  --color-risk-soft: #f8e6dc;
   /* Text */
-  --color-muted: #5b6b78;
+  --color-muted: #4a5a82;
 
   --animate-fade-up: fade-up 0.5s ease-out both;
 
@@ -72,24 +81,24 @@ body {
 
 /* ---------- Leaflet ---------- */
 .ecofi-map.leaflet-container {
-  background: #0a1a28;
+  background: #041f63;
   font-family: inherit;
 }
 .ecofi-map .leaflet-control-attribution {
-  background: rgba(10, 26, 40, 0.75);
-  color: #c9d4dc;
+  background: rgba(4, 31, 99, 0.78);
+  color: #e2dacb;
   font-size: 10px;
 }
 .ecofi-map .leaflet-control-attribution a {
-  color: #9fd8d4;
+  color: #eca336;
 }
 .ecofi-map .leaflet-bar a {
-  background: #0f2638;
-  color: #f5efe3;
-  border-bottom-color: #153349;
+  background: #041f63;
+  color: #f6f3ec;
+  border-bottom-color: #0c2f86;
 }
 .ecofi-map .leaflet-bar a:hover {
-  background: #153349;
+  background: #0c2f86;
 }
 .ecofi-marker {
   position: relative;
@@ -101,7 +110,7 @@ body {
   inset: 5px;
   border-radius: 9999px;
   border: 2px solid #fff;
-  box-shadow: 0 0 0 2px rgba(10, 26, 40, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 2px rgba(4, 31, 99, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
   transition: transform 0.2s ease;
 }
 .ecofi-marker.selected .dot {
@@ -115,9 +124,9 @@ body {
   animation: pulse-ring 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
 }
 .ecofi-tooltip.leaflet-tooltip {
-  background: #0f2638;
-  color: #f5efe3;
-  border: 1px solid #153349;
+  background: #041f63;
+  color: #f6f3ec;
+  border: 1px solid #0c2f86;
   border-radius: 8px;
   font-weight: 600;
   font-size: 12px;
@@ -125,7 +134,7 @@ body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 .ecofi-tooltip.leaflet-tooltip-top::before {
-  border-top-color: #0f2638;
+  border-top-color: #041f63;
 }
 
 @media (prefers-reduced-motion: reduce) {

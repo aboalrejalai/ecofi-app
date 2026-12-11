@@ -15,30 +15,26 @@
 <link rel="stylesheet" href="assets/nm/nm-media.css">
 
 <style>
-    /* ==== 1. LOCAL FONTS (assets/fonts/; only the files stage-fonts found) ==== */
-    @font-face { font-family: 'KOMission'; src: url('assets/fonts/KOMission-Black.otf') format('opentype'); font-weight: 100 900; font-display: swap; }
-    @font-face { font-family: 'Qahwa Arabic'; src: url('assets/fonts/Qahwa-Arabic-Black.otf') format('opentype'); font-weight: 900; font-display: swap; }
-    @font-face { font-family: 'Setabr Display'; src: url('assets/fonts/SetabrDisplay-Regular.otf') format('opentype'); font-weight: 400 800; font-display: swap; }
-    @font-face { font-family: 'Alkhalil Kufi'; src: url('assets/fonts/Alkhalil-Kufi.otf') format('opentype'); font-weight: 400 800; font-display: swap; }
-    @font-face { font-family: 'IBM Plex Sans Arabic'; src: url('assets/fonts/IBMPlexSansArabic-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-    @font-face { font-family: 'IBM Plex Sans Arabic'; src: url('assets/fonts/IBMPlexSansArabic-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-    @font-face { font-family: 'IBM Plex Sans Arabic'; src: url('assets/fonts/IBMPlexSansArabic-SemiBold.ttf') format('truetype'); font-weight: 600 700; font-display: swap; }
-    @font-face { font-family: 'Zain Rounded'; src: url('assets/fonts/ZainRounded-VF.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
-    @font-face { font-family: 'Readex Pro'; src: url('assets/fonts/ReadexPro-VF.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
+    /* ==== 1. LOCAL FONTS: Poppins (SIL OFL), the Tatweer Hackathon typeface ==== */
+    @font-face { font-family: 'Poppins'; src: url('assets/fonts/Poppins-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+    @font-face { font-family: 'Poppins'; src: url('assets/fonts/Poppins-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Poppins'; src: url('assets/fonts/Poppins-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+    @font-face { font-family: 'Poppins'; src: url('assets/fonts/Poppins-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Poppins'; src: url('assets/fonts/Poppins-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
 
     /* ==== 2. THEME TOKENS (generated from deck.plan.json; edit the plan, not this block) ==== */
     :root {
-      --nm-paper: #F9EDDA;
-      --nm-ink: #241B0C;
-      --nm-muted: #625642;
-      --nm-line: #DACCB5;
-      --nm-accent: #157079;
-      --nm-accent-2: #765F37;
-      --nm-surface: #FEFAF3;
+      --nm-paper: #F6F3EC;
+      --nm-ink: #041F63;
+      --nm-muted: #4A5A82;
+      --nm-line: #E2DACB;
+      --nm-accent: #041F63;
+      --nm-accent-2: #ECA336;
+      --nm-surface: #FFFFFF;
       --nm-on-accent: #FFFFFF;
       --nm-radius: 20px;
-      --nm-font-display: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif;
-      --nm-font-body: 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif;
+      --nm-font-display: 'Poppins', system-ui, sans-serif;
+      --nm-font-body: 'Poppins', system-ui, sans-serif;
       --nm-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
       /* legacy aliases */
       --lp-accent: var(--nm-accent);
@@ -50,10 +46,7 @@
     }
 
     /* Live font pairing classes on <body> */
-    body.font-mode-qahwa { --nm-font-display: 'Qahwa Arabic', 'Readex Pro', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', 'Zain Rounded', sans-serif; }
-    body.font-mode-setabr { --nm-font-display: 'Setabr Display', 'ZIAN', 'Readex Pro', sans-serif; --nm-font-body: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif; }
-    body.font-mode-kufi { --nm-font-display: 'Alkhalil Kufi', 'Readex Pro', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', sans-serif; }
-    body.font-mode-open { --nm-font-display: 'Readex Pro', 'IBM Plex Sans Arabic', sans-serif; --nm-font-body: 'IBM Plex Sans Arabic', 'Readex Pro', sans-serif; }
+    body.font-mode-poppins { --nm-font-display: 'Poppins', system-ui, sans-serif; --nm-font-body: 'Poppins', system-ui, sans-serif; }
     body[class*="font-mode-"] { --lp-font-display: var(--nm-font-display); --lp-font-body: var(--nm-font-body); }
 
     html, body { margin: 0; height: 100%; background: var(--nm-paper); color: var(--nm-ink); font-family: var(--nm-font-body); }
@@ -73,11 +66,11 @@
     .sc-anatomy > svg { display: block; inline-size: 100%; block-size: 100%; }
     /* the anatomy figure in the deck's sand and sea */
     .sc-anatomy .iso[data-theme="light"] {
-      --anatomy-paper: #FEFAF3; --anatomy-face: #FFFDF8; --anatomy-top: #FFFDF8;
-      --anatomy-shade-0: #E6D8BE; --anatomy-shade-1: #EDE2CC; --anatomy-shade-2: #F3EADA; --anatomy-shade-3: #F8F1E4;
-      --anatomy-lit-top: #E2F0F1; --anatomy-lit-shade: #C9E2E4;
-      --anatomy-hi: #241B0C; --anatomy-mid: #85765C; --anatomy-lo: #B7A78A; --anatomy-faint: #DACCB5; --anatomy-lit: #157079;
-      --anatomy-halo: #8A7458; --anatomy-dot: #3A2E1C; --anatomy-blue: #4E9AA2;
+      --anatomy-paper: #FFFFFF; --anatomy-face: #FFFFFF; --anatomy-top: #FFFFFF;
+      --anatomy-shade-0: #E2DACB; --anatomy-shade-1: #EAE3D5; --anatomy-shade-2: #EFE9DC; --anatomy-shade-3: #F6F3EC;
+      --anatomy-lit-top: #E2F5FB; --anatomy-lit-shade: #C2E8F5;
+      --anatomy-hi: #041F63; --anatomy-mid: #6B7898; --anatomy-lo: #A9B2C9; --anatomy-faint: #E2DACB; --anatomy-lit: #20B5E0;
+      --anatomy-halo: #ECA336; --anatomy-dot: #041F63; --anatomy-blue: #20B5E0;
     }
 
     .sc-ico { inline-size: 64px; block-size: 64px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; color: var(--nm-accent); }
@@ -121,10 +114,10 @@
     .sc-path-lead strong { color: var(--nm-accent); }
 </style>
 </head>
-<body dir="ltr" class="font-mode-open" data-nm-mode="morph-and-zoom" data-nm-choreo="2">
+<body dir="ltr" class="font-mode-poppins" data-nm-mode="morph-and-zoom" data-nm-choreo="2">
 <script>
   window.NM_CONFIG = {
-    fontModes: [{"className": "font-mode-qahwa", "label": "Qahwa"}, {"className": "font-mode-setabr", "label": "Setabr"}, {"className": "font-mode-kufi", "label": "Kufi"}, {"className": "font-mode-open", "label": "Readex + Plex"}]
+    fontModes: [{"className": "font-mode-poppins", "label": "Poppins"}]
   };
 </script>
 <div class="deck-viewport">

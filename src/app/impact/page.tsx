@@ -23,7 +23,7 @@ export default function ImpactPage() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Impact dashboard</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-gold">Impact dashboard</p>
           <h1 className="mt-1 text-3xl font-extrabold tracking-tight">Measured after delivery</h1>
           <p className="mt-1 max-w-3xl text-sm text-muted">
             Losses avoided, water saved and indicator progress for projects in delivery, verified against the baseline
@@ -47,7 +47,7 @@ export default function ImpactPage() {
             <IllustrativeTag />
           </div>
           <div className="mt-3">
-            <ImpactAreaChart dataKey="lossesAvoidedAED" color="#3a8a4f" kind="aed" />
+            <ImpactAreaChart dataKey="lossesAvoidedAED" color="#4dc373" kind="aed" />
           </div>
         </Card>
         <Card className="p-5">
@@ -56,7 +56,7 @@ export default function ImpactPage() {
             <IllustrativeTag />
           </div>
           <div className="mt-3">
-            <ImpactAreaChart dataKey="waterSavedM3" color="#13958f" kind="m3" />
+            <ImpactAreaChart dataKey="waterSavedM3" color="#20b5e0" kind="m3" />
           </div>
         </Card>
       </div>
@@ -76,7 +76,7 @@ export default function ImpactPage() {
                 </div>
                 <div className="mt-1 h-3 rounded-full bg-sand-100">
                   <div
-                    className="h-3 rounded-full bg-gradient-to-r from-sea to-teal"
+                    className="h-3 rounded-full bg-gradient-to-r from-teal to-green"
                     style={{ width: `${(r.reached / sites.length) * 100}%` }}
                   />
                 </div>

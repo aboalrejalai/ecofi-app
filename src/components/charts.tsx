@@ -20,11 +20,11 @@ import type { Site } from "@/data/sites";
 import { impactSeries } from "@/data/sites";
 import { formatAED, formatM3, formatShort, projection, severityColor } from "@/lib/ecofi";
 
-const axisStyle = { fontSize: 11, fill: "#5b6b78" };
+const axisStyle = { fontSize: 11, fill: "#4a5a82" };
 const tooltipStyle = {
   borderRadius: 12,
-  border: "1px solid #ebe1cd",
-  boxShadow: "0 8px 24px rgba(10,26,40,0.12)",
+  border: "1px solid #e2dacb",
+  boxShadow: "0 8px 24px rgba(4,31,99,0.12)",
   fontSize: 12,
 };
 
@@ -42,7 +42,7 @@ export function TrendChart({ site }: { site: Site }) {
               <stop offset="100%" stopColor={color} stopOpacity={0.02} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="#f5efe3" vertical={false} />
+          <CartesianGrid stroke="#efe9dc" vertical={false} />
           <XAxis dataKey="month" tick={axisStyle} tickLine={false} axisLine={false} />
           <YAxis tick={axisStyle} tickLine={false} axisLine={false} domain={["auto", "auto"]} width={44} />
           <Tooltip contentStyle={tooltipStyle} formatter={(v) => [String(v), site.trendLabel]} />
@@ -53,7 +53,7 @@ export function TrendChart({ site }: { site: Site }) {
   );
 }
 
-const DONUT_COLORS = ["#c8402f", "#d98a12", "#0e5a66", "#13958f", "#a48d63"];
+const DONUT_COLORS = ["#c26a3c", "#eca336", "#041f63", "#20b5e0", "#4dc373"];
 
 export function LossDonut({ site }: { site: Site }) {
   const data = site.lossBreakdown.map((l) => ({ name: l.label, value: l.aed }));
@@ -119,7 +119,7 @@ export function ProjectionChart({ site }: { site: Site }) {
             step={1}
             value={years}
             onChange={(e) => setYears(Number(e.target.value))}
-            className="mt-2 w-full accent-[#13958f]"
+            className="mt-2 w-full accent-[#041f63]"
             aria-label="Projection horizon in years"
           />
         </label>
@@ -141,13 +141,13 @@ export function ProjectionChart({ site }: { site: Site }) {
       <div className="mt-4 h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
-            <CartesianGrid stroke="#f5efe3" vertical={false} />
+            <CartesianGrid stroke="#efe9dc" vertical={false} />
             <XAxis dataKey="year" tick={axisStyle} tickLine={false} axisLine={false} />
             <YAxis tick={axisStyle} tickLine={false} axisLine={false} tickFormatter={(v) => formatShort(Number(v))} width={48} />
             <Tooltip contentStyle={tooltipStyle} formatter={(v, name) => [formatAED(Number(v)), name]} />
             <Legend wrapperStyle={{ fontSize: 12 }} />
-            <Line type="monotone" dataKey="inaction" name="Cost of inaction (cumulative)" stroke="#c8402f" strokeWidth={2.5} dot={{ r: 2.5 }} isAnimationActive={false} />
-            <Line type="monotone" dataKey="withProject" name="With ECOFI project (cumulative)" stroke="#0e5a66" strokeWidth={2.5} dot={{ r: 2.5 }} isAnimationActive={false} />
+            <Line type="monotone" dataKey="inaction" name="Cost of inaction (cumulative)" stroke="#c26a3c" strokeWidth={2.5} dot={{ r: 2.5 }} isAnimationActive={false} />
+            <Line type="monotone" dataKey="withProject" name="With ECOFI project (cumulative)" stroke="#041f63" strokeWidth={2.5} dot={{ r: 2.5 }} isAnimationActive={false} />
           </LineChart>
         </ResponsiveContainer>
       </div>
@@ -181,7 +181,7 @@ export function ImpactAreaChart({
               <stop offset="100%" stopColor={color} stopOpacity={0.02} />
             </linearGradient>
           </defs>
-          <CartesianGrid stroke="#f5efe3" vertical={false} />
+          <CartesianGrid stroke="#efe9dc" vertical={false} />
           <XAxis dataKey="month" tick={axisStyle} tickLine={false} axisLine={false} />
           <YAxis tick={axisStyle} tickLine={false} axisLine={false} tickFormatter={(v) => formatShort(Number(v))} width={44} />
           <Tooltip

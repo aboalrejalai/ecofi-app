@@ -50,9 +50,9 @@ export function severityLevel(score: number): SeverityLevel {
 }
 
 export const severityMeta: Record<SeverityLevel, { label: string; color: string; soft: string; text: string }> = {
-  critical: { label: "Critical", color: "#C8402F", soft: "#FBE7E3", text: "#9E2F20" },
-  elevated: { label: "Elevated", color: "#D98A12", soft: "#FCF0DA", text: "#8F5A06" },
-  watch: { label: "Watch", color: "#13958F", soft: "#DDF3F1", text: "#0C6B67" },
+  critical: { label: "Critical", color: "#C26A3C", soft: "#F8E6DC", text: "#8E4520" },
+  elevated: { label: "Elevated", color: "#ECA336", soft: "#FCF1DC", text: "#8A5A0C" },
+  watch: { label: "Watch", color: "#20B5E0", soft: "#E2F5FB", text: "#0B6F93" },
 };
 
 export function severityColor(score: number) {

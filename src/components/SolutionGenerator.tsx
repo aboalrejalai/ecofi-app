@@ -63,7 +63,7 @@ export function SolutionGenerator({ site }: { site: Site }) {
         <button
           type="button"
           onClick={generate}
-          className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-bold text-white shadow-lg shadow-teal/20 transition-colors hover:bg-sea-2"
+          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-navy px-6 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
         >
           <Sparkles className="h-4 w-4" aria-hidden="true" /> Generate solution
         </button>
@@ -102,7 +102,7 @@ export function SolutionGenerator({ site }: { site: Site }) {
     <div className="rounded-2xl border border-sand-200 bg-white p-5 sm:p-6" aria-live="polite">
       <div className="animate-fade-up flex flex-wrap items-start justify-between gap-3" style={delay(n++)}>
         <div className="min-w-0">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal">Proposed solution</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-gold">Proposed solution</p>
           <h3 className="mt-1 text-xl font-extrabold leading-snug text-ink">{result.solution.title}</h3>
         </div>
         <span

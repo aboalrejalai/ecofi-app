@@ -58,72 +58,69 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-ink via-navy to-sea text-white">
-        <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
+      <section className="relative overflow-hidden border-b border-hairline bg-bone">
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.15fr_1fr]">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-teal-soft">
-              ECOFI · Environment Al Dhafra
-            </p>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-gold">ECOFI · Environment Al Dhafra</p>
+            <h1 className="mt-5 text-4xl font-extrabold leading-[1.02] tracking-tight text-navy sm:text-5xl lg:text-6xl">
               Turning environmental losses into investment opportunities
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-sand-200/85 sm:text-lg">
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-navy/80 sm:text-xl">
               An AI environmental-intelligence platform that detects risks to Al Dhafra&apos;s water and nature early,
               estimates the financial loss, generates a treatment solution and turns it into an investment-ready project
               linking government, qualified companies and investors, then tracks the impact.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 href="/platform"
-                className="inline-flex items-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-bold text-white shadow-lg shadow-teal/20 transition-colors hover:bg-sea-2"
+                className="inline-flex items-center gap-2 rounded-full bg-navy px-8 py-3.5 text-sm font-bold text-white transition-opacity hover:opacity-90"
               >
                 Open the platform <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/sites/liwa-oasis"
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center gap-1.5 font-semibold text-navy/70 transition-colors hover:text-navy"
               >
-                Walk through Liwa Oasis
+                Walk through Liwa Oasis <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>
 
           {/* Signal-to-opportunity preview */}
           <div className="relative">
-            <div className="rounded-3xl border border-white/10 bg-white/[0.06] p-5 backdrop-blur sm:p-6">
+            <div className="rounded-2xl border border-hairline bg-white p-5 shadow-[0_4px_24px_rgba(4,31,99,0.12)] sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-soft/80">Live case · {liwa.area}</p>
-                  <p className="mt-1 text-lg font-extrabold">{liwa.name}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-gold">Live case · {liwa.area}</p>
+                  <p className="mt-1 text-lg font-extrabold text-navy">{liwa.name}</p>
                 </div>
                 <SeverityBadge score={liwa.severity} />
               </div>
-              <div className="mt-4 flex items-center gap-2 text-xs text-sand-200/80">
-                <Satellite className="h-4 w-4 text-teal-soft" aria-hidden="true" />
+              <div className="mt-4 flex items-center gap-2 text-xs text-muted">
+                <Satellite className="h-4 w-4 shrink-0 text-sea" aria-hidden="true" />
                 {liwa.detectedBy.join(" · ")}
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3">
-                <div className="rounded-xl bg-risk/15 p-3 ring-1 ring-risk/30">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#f6b8ad]">Annual loss if ignored</p>
-                  <p className="tabular mt-1 text-2xl font-extrabold">{formatAED(liwa.annualLossAED)}</p>
+                <div className="rounded-xl bg-risk-soft p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8e4520]">Annual loss if ignored</p>
+                  <p className="tabular mt-1 text-2xl font-extrabold text-navy">{formatAED(liwa.annualLossAED)}</p>
                 </div>
-                <div className="rounded-xl bg-palm/20 p-3 ring-1 ring-palm/40">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#b9e2c2]">Annual benefit with project</p>
-                  <p className="tabular mt-1 text-2xl font-extrabold">{formatAED(liwaFin.annualBenefit)}</p>
+                <div className="rounded-xl bg-palm-soft p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1f6e3f]">Annual benefit with project</p>
+                  <p className="tabular mt-1 text-2xl font-extrabold text-navy">{formatAED(liwaFin.annualBenefit)}</p>
                 </div>
-                <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-sand-200/70">Project cost</p>
-                  <p className="tabular mt-1 text-xl font-extrabold">{formatAED(liwa.financials.projectCostAED)}</p>
+                <div className="rounded-xl bg-sand-100 p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Project cost</p>
+                  <p className="tabular mt-1 text-xl font-extrabold text-navy">{formatAED(liwa.financials.projectCostAED)}</p>
                 </div>
-                <div className="rounded-xl bg-white/5 p-3 ring-1 ring-white/10">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-sand-200/70">Payback</p>
-                  <p className="tabular mt-1 text-xl font-extrabold">{liwaFin.paybackMonths} months</p>
+                <div className="rounded-xl bg-sand-100 p-3">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">Payback</p>
+                  <p className="tabular mt-1 text-xl font-extrabold text-navy">{liwaFin.paybackMonths} months</p>
                 </div>
               </div>
               <div className="mt-4 flex items-center justify-between gap-2">
                 <IllustrativeTag />
-                <Link href="/sites/liwa-oasis" className="text-xs font-bold text-teal-soft hover:text-white">
+                <Link href="/sites/liwa-oasis" className="text-xs font-bold text-navy underline decoration-gold underline-offset-2 hover:text-gold-ink">
                   Open analysis
                 </Link>
               </div>
@@ -135,12 +132,12 @@ export default function Home() {
       {/* Loop strip */}
       <section className="border-b border-sand-200 bg-white">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">The ECOFI loop</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-gold">The ECOFI loop</p>
           <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {loop.map((s, i) => (
               <li key={s.title} className="relative rounded-2xl border border-sand-200 bg-sand-50 p-4">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-teal-soft">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-navy text-gold">
                     <s.icon className="h-[18px] w-[18px]" aria-hidden="true" />
                   </span>
                   <span className="tabular text-xs font-bold text-sand-500">0{i + 1}</span>
@@ -160,7 +157,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Al Dhafra at a glance</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-gold">Al Dhafra at a glance</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">What the platform sees today</h2>
           </div>
           <IllustrativeTag label="Demo data" />
@@ -176,7 +173,7 @@ export default function Home() {
       {/* How it works */}
       <section className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">How it works</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-gold">How it works</p>
           <h2 className="mt-1 max-w-3xl text-2xl font-extrabold tracking-tight sm:text-3xl">
             From an early signal to a funded, measurable project
           </h2>
@@ -226,7 +223,7 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Business model</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-gold">Business model</p>
             <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
               ECOFI is a technology company, not a treatment company
             </h2>
@@ -269,7 +266,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-teal">Potential partners</p>
+              <p className="text-xs font-bold uppercase tracking-widest text-gold">Potential partners</p>
               <h2 className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">Government entities and qualified companies</h2>
             </div>
             <p className="text-xs font-semibold text-muted">Named in the concept as potential partners. Not confirmed.</p>
@@ -282,11 +279,11 @@ export default function Home() {
 
       {/* CTA */}
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-navy to-sea p-8 text-white sm:p-12">
+        <div className="relative overflow-hidden rounded-3xl bg-navy p-8 text-white sm:p-12">
           <div className="bg-grid-dark absolute inset-0" aria-hidden="true" />
           <div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-2xl">
-              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-teal-soft">
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gold">
                 <MapPin className="h-4 w-4" aria-hidden="true" /> {sites.length} monitored sites across Al Dhafra
               </p>
               <p className="mt-3 text-2xl font-extrabold leading-snug sm:text-3xl">
@@ -296,7 +293,7 @@ export default function Home() {
             </div>
             <Link
               href="/platform"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-bold text-navy transition-colors hover:bg-sand-100"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-bold text-navy transition-colors hover:bg-bone"
             >
               Open the platform <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>

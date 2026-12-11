@@ -20,10 +20,10 @@ function isActive(pathname: string, href: string) {
 export function NavBar() {
   const pathname = usePathname() ?? "/";
   return (
-    <header className="sticky top-0 z-[1000] border-b border-white/10 bg-navy/95 backdrop-blur print:hidden">
+    <header className="sticky top-0 z-[1000] border-b border-hairline bg-bone/95 backdrop-blur print:hidden">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <Link href="/" aria-label="ECOFI home" className="shrink-0">
-          <Logo />
+          <Logo dark={false} />
         </Link>
         <nav aria-label="Main" className="-mx-1 flex w-full items-center gap-1 overflow-x-auto sm:mx-0 sm:w-auto">
           {links.map((l) => {
@@ -33,17 +33,18 @@ export function NavBar() {
                 key={l.href}
                 href={l.href}
                 aria-current={active ? "page" : undefined}
-                className={`whitespace-nowrap rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
-                  active ? "bg-white/12 text-white" : "text-sand-200/80 hover:bg-white/6 hover:text-white"
+                className={`relative whitespace-nowrap px-3 py-2 text-sm font-semibold transition-colors ${
+                  active ? "text-navy" : "text-navy/60 hover:text-navy"
                 }`}
               >
                 {l.label}
+                {active && <span className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-gold" aria-hidden="true" />}
               </Link>
             );
           })}
           <Link
             href="/platform"
-            className="ml-1 hidden whitespace-nowrap rounded-lg bg-teal px-3.5 py-2 text-sm font-bold text-white transition-colors hover:bg-sea-2 md:inline-block"
+            className="ml-2 hidden whitespace-nowrap rounded-full bg-navy px-4 py-1.5 text-sm font-semibold text-white transition-opacity hover:opacity-90 md:inline-block"
           >
             Open the platform
           </Link>

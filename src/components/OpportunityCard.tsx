@@ -18,12 +18,12 @@ export function InvestmentCard({ site }: { site: Site }) {
   const f = site.financials;
   const { annualBenefit, paybackMonths } = finance(site);
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-ink via-navy to-sea text-white shadow-xl">
+    <div className="relative overflow-hidden rounded-3xl bg-navy text-white shadow-xl">
       <div className="bg-grid-dark absolute inset-0 opacity-60" aria-hidden="true" />
       <div className="relative p-5 sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-soft/80">Investment opportunity · {site.area}</p>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-gold">Investment opportunity · {site.area}</p>
             <h3 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight sm:text-3xl">{site.solution.title}</h3>
             <p className="mt-2 text-sm text-sand-200/80">
               {site.name} · {riskTypeMeta[site.riskType].label}
@@ -51,7 +51,7 @@ export function InvestmentCard({ site }: { site: Site }) {
         </p>
 
         <div className="mt-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-soft/80">Who wins</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-gold">Who wins</p>
           <div className="mt-3 grid gap-3 md:grid-cols-3">
             {[
               { icon: Landmark, who: "Government", what: "Lower future costs and protected resources" },
@@ -59,7 +59,7 @@ export function InvestmentCard({ site }: { site: Site }) {
               { icon: TrendingUp, who: "Investor", what: "Measurable financial and environmental return" },
             ].map((w) => (
               <div key={w.who} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-                <w.icon className="mt-0.5 h-5 w-5 shrink-0 text-teal-soft" aria-hidden="true" />
+                <w.icon className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                 <div>
                   <p className="text-sm font-bold">{w.who}</p>
                   <p className="text-xs text-sand-200/80">{w.what}</p>
@@ -70,7 +70,7 @@ export function InvestmentCard({ site }: { site: Site }) {
         </div>
 
         <div className="mt-6">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-teal-soft/80">Potential partners (not confirmed)</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-gold">Potential partners (not confirmed)</p>
           <div className="mt-3">
             <PartnerChips partners={site.partners} dark />
           </div>
@@ -79,7 +79,7 @@ export function InvestmentCard({ site }: { site: Site }) {
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link
             href={`/sites/${site.id}/brief`}
-            className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-sand-100"
+            className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy transition-colors hover:bg-sand-100"
           >
             View investment brief <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
@@ -95,10 +95,10 @@ export function OpportunityTile({ site }: { site: Site }) {
   const f = site.financials;
   const { annualBenefit, paybackMonths } = finance(site);
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-[0_1px_2px_rgba(10,26,40,0.04)] transition-shadow hover:shadow-lg">
-      <div className="bg-gradient-to-br from-navy to-sea p-5 text-white">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-sand-200 bg-white shadow-[0_1px_2px_rgba(4,31,99,0.06)] transition-shadow hover:shadow-lg">
+      <div className="bg-navy p-5 text-white">
         <div className="flex items-start justify-between gap-2">
-          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-teal-soft/80">
+          <p className="text-[11px] font-bold uppercase tracking-widest text-gold">
             {site.area} · {riskTypeMeta[site.riskType].short}
           </p>
           <IllustrativeTag />
@@ -139,7 +139,7 @@ export function OpportunityTile({ site }: { site: Site }) {
         <div className="mt-auto flex flex-wrap gap-2 pt-5">
           <Link
             href={`/sites/${site.id}`}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-navy-2"
+            className="inline-flex items-center gap-1.5 rounded-full bg-navy px-4 py-2 text-xs font-bold text-white transition-opacity hover:opacity-90"
           >
             Open analysis <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>

@@ -38,7 +38,7 @@ export function OpportunitiesClient({ sites }: { sites: Site[] }) {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="rounded-lg border border-sand-200 bg-white px-3 py-2 text-sm font-semibold text-ink"
+            className="rounded-full border border-hairline bg-white px-4 py-2 text-sm font-semibold text-ink"
           >
             {(Object.keys(sorters) as SortKey[]).map((k) => (
               <option key={k} value={k}>
