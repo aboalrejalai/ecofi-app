@@ -53,7 +53,7 @@ export const sites: Site[] = [
     detectedBy: ["Sentinel-2 vegetation index", "Groundwater EC sensors", "Farmer field reports"],
     summary: "Rising salinity in irrigation water and soil is degrading date-palm farms. Vegetation health has dropped sharply over 24 months.",
     indicators: [
-      { label: "Irrigation water salinity (EC)", value: "14.2 dS/m", change: "+38% in 24 months", status: "critical" },
+      { label: "Irrigation water salinity (EC)", value: "14.2 dS/m", change: "+38% in 12 months", status: "critical" },
       { label: "Soil salinity (ECe)", value: "16.8 dS/m", change: "+29% in 24 months", status: "critical" },
       { label: "Vegetation health (NDVI)", value: "0.31", change: "−22% vs 2024", status: "warning" },
       { label: "Farms in risk zone", value: "240", change: "+65 this year", status: "warning" },

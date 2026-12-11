@@ -1,0 +1,27 @@
+{
+  "topic": "What ECOFI protects in Al Dhafra: the coast, islands, mangroves, desert and date-palm farms, and the water that keeps them alive",
+  "source_nouns": ["coastline", "sea", "island", "mangrove", "marine reserve", "reef", "desert", "dune", "farm", "date palm", "fence", "groundwater", "tank", "irrigation line", "salinity sensor", "water sensor", "satellite"],
+  "verbs": ["irrigate", "pump", "monitor", "detect", "protect", "degrade"],
+  "quantities": [
+    { "name": "farms in the Liwa risk zone", "value": 240, "unit": "farms", "source": "content/sites.ts, Liwa Oasis Farms (demo)" },
+    { "name": "irrigation water salinity", "value": 14.2, "unit": "dS/m", "source": "content/sites.ts, Liwa Oasis Farms (demo)" },
+    { "name": "mangrove channels monitored", "value": 6, "unit": "channels", "source": "content/sites.ts, Sir Bani Yas Mangroves (demo)" }
+  ],
+  "rung": 2,
+  "rejected_rungs": [{ "rung": 1, "reason": "Al Dhafra's environment is a region of many habitats, not one object; the coast where desert meets sea is the idea." }],
+  "subject": "date palm farm and its groundwater tank",
+  "setting": "desert coastline meeting the sea, with mangroves and an island",
+  "moves": "Nothing moves: the figure shows the region at rest, the farm drawing on groundwater while sensors and a satellite watch.",
+  "mapping": [
+    { "part": "sea", "meaning": "coastal waters and marine reserves" },
+    { "part": "island", "meaning": "the offshore islands" },
+    { "part": "mangrove", "meaning": "mangrove channels along the shore" },
+    { "part": "dune", "meaning": "desert habitat and wildlife" },
+    { "part": "date palm", "meaning": "oasis farms such as Liwa" },
+    { "part": "groundwater tank", "meaning": "the water that keeps them alive" },
+    { "part": "salinity sensor", "meaning": "early detection on land" },
+    { "part": "satellite", "meaning": "early detection from orbit" }
+  ],
+  "mode": "static",
+  "props": ["scene.ground", "scene.water", "scene.terraces", "scene.tree", "scene.fence", "scene.tank", "scene.sensorPole", "scene.rock", "scene.shrub", "scene.satellite"]
+}

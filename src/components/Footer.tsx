@@ -20,6 +20,7 @@ export function Footer() {
             <Link className="hover:text-white" href="/platform">Map</Link>
             <Link className="hover:text-white" href="/opportunities">Opportunities</Link>
             <Link className="hover:text-white" href="/impact">Impact</Link>
+            <a className="hover:text-white" href="/pitch/index.html">Pitch deck</a>
           </nav>
           <p className="text-xs font-semibold tracking-wide text-teal-soft/80">
             Built for the Tatweer Hackathon 2026 · Track 1: Environment

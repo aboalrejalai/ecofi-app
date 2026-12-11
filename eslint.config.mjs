@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored pitch deck runtime (static files served from /pitch).
+    "public/pitch/**",
   ]),
 ]);
 
