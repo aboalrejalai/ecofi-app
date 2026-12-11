@@ -2,7 +2,7 @@
 
 ## GitHub repository
 
-`https://github.com/<owner>/ecofi-app` (fill in after the repository is published)
+https://github.com/aboalrejalai/ecofi-app
 
 ## Your plan (English, max 2,000 characters)
 
@@ -25,4 +25,7 @@ Next steps: validate with real data from the relevant authorities for one challe
 
 ## First piece of your work (a link we can open)
 
-The deployed prototype URL (fill in after deployment). The pitch deck is at `/pitch` on the same site.
+- Prototype: `https://<your-vercel-domain>/`
+- Pitch deck (slides): `https://<your-vercel-domain>/pitch`
+
+Both are served by the same Next.js app in this repository.
