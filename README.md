@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ECOFI · Environment Al Dhafra
 
-## Getting Started
+**Turning environmental losses into investment opportunities.**
 
-First, run the development server:
+ECOFI (Eco + Finance) is an AI environmental-intelligence platform for the Al Dhafra Region (UAE). It detects
+environmental risks early (soil and water salinity, water-quality anomalies, beach waste), estimates the financial loss
+of doing nothing, generates a treatment solution, turns it into an investment-opportunity card that links government,
+qualified companies and investors, and tracks impact after delivery.
+
+ECOFI is a technology company, not a treatment company: it buys no equipment and earns through transparent service
+contracts (government subscriptions, feasibility studies, project management and KPI monitoring, company access to
+qualified opportunities, and impact verification).
+
+> **Demo data notice.** All figures are illustrative demo values, not real measurements or losses in Al Dhafra.
+> Organizations shown are **potential** partners named in the concept, not confirmed participants. Water-quality sites
+> show an anomaly that needs field sampling; no pollution is attributed to any company.
+
+## Screens
+
+| Route | What it shows |
+| --- | --- |
+| `/` | Landing: hero, the 5-step loop (Detect, Estimate loss, Generate solution, Investment opportunity, Track impact), headline KPIs computed from the dataset, how it works, business model, potential partners, call to action. |
+| `/platform` | Command map: interactive Leaflet map of Al Dhafra on Esri satellite imagery, severity-colored markers (pulsing ring for critical), risk-type filters, side list sorted by severity, fly-to preview card. |
+| `/sites/[id]` | Site analysis in five steps: detection (data sources, indicators, 12-month trend, locator), risk analysis (severity ring, what is protected and what threatens it), loss estimate (breakdown plus an interactive cost-of-inaction vs with-project projection, 1 to 10 years), solution generation (calls `/api/solution`, progressive reveal, source label), investment-opportunity card. All 8 sites are prerendered. |
+| `/sites/[id]/brief` | Print-ready one-page A4 investment brief with a Print / Save PDF button. |
+| `/opportunities` | Grid of opportunity cards for every site with totals, sort (payback, annual benefit, severity) and risk-type filter. |
+| `/impact` | Impact dashboard (demo): cumulative losses avoided and water saved, projects by stage, before / current / target indicators for projects in delivery, KPI tiles. |
+| `POST /api/solution` | `{ siteId }` returns a treatment solution. Uses Claude when `ANTHROPIC_API_KEY` is set (12 s timeout, JSON validated); otherwise, or on any error, returns the precomputed ECOFI engine solution. Same response shape either way. Unknown `siteId` returns 404. |
+
+The demo dataset lives in `src/data/sites.ts` (8 sites, the `finance()` helper and the impact series) and is the single
+source of truth for every screen. Annual benefit = avoided loss + revenue − O&M; payback = project cost / annual benefit.
+
+## Tech stack
+
+- Next.js 16 (App Router, Cache Components, Turbopack), React 19, TypeScript
+- Tailwind CSS v4
+- Leaflet + react-leaflet (client-only), Esri World Imagery tiles
+- Recharts for charts, lucide-react for icons
+- Anthropic TypeScript SDK for the optional live AI solution
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+# or a production build
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No environment variables are needed. To enable live AI solutions, copy `.env.example` to `.env.local` and set:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `ANTHROPIC_API_KEY`: your Anthropic API key (server-side only, never sent to the browser)
+- `ECOFI_MODEL`: optional model id (default `claude-sonnet-5-5`; use a current model that supports structured outputs)
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Push this folder to a Git repository and import it in Vercel.
+2. Framework preset: **Next.js**. Build command and output directory: defaults.
+3. No environment variables are required. Optionally add `ANTHROPIC_API_KEY` and `ECOFI_MODEL` for live AI.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure
+
+```
+src/
+  app/                 routes (/, /platform, /sites/[id], /sites/[id]/brief, /opportunities, /impact, /api/solution)
+  components/          UI, charts, map, solution generator, opportunity cards
+  data/sites.ts        demo dataset (illustrative)
+  lib/ecofi.ts         formatting, severity, stages, totals, projection, engine solution
+  proxy.ts             returns a real 404 for unknown site ids
+```
+
+---
+
+Built for the Tatweer Hackathon 2026 · Track 1: Environment

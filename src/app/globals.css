@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Sea / navy */
+  --color-ink: #0a1a28;
+  --color-navy: #0f2638;
+  --color-navy-2: #153349;
+  --color-sea: #0e5a66;
+  --color-sea-2: #11707c;
+  --color-teal: #13958f;
+  --color-teal-soft: #ddf3f1;
+  /* Sand neutrals */
+  --color-sand-50: #fbf8f2;
+  --color-sand-100: #f5efe3;
+  --color-sand-200: #ebe1cd;
+  --color-sand-300: #d9c9a8;
+  --color-sand-500: #a48d63;
+  --color-sand-700: #6e5c3d;
+  /* Signals */
+  --color-palm: #3a8a4f;
+  --color-palm-soft: #e3f1e5;
+  --color-amber: #d98a12;
+  --color-amber-soft: #fcf0da;
+  --color-risk: #c8402f;
+  --color-risk-soft: #fbe7e3;
+  /* Text */
+  --color-muted: #5b6b78;
+
+  --animate-fade-up: fade-up 0.5s ease-out both;
+
+  @keyframes fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-sand-50);
+  color: var(--color-ink);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle dotted texture for hero / dark cards */
+.bg-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ---------- Leaflet ---------- */
+.ecofi-map.leaflet-container {
+  background: #0a1a28;
+  font-family: inherit;
+}
+.ecofi-map .leaflet-control-attribution {
+  background: rgba(10, 26, 40, 0.75);
+  color: #c9d4dc;
+  font-size: 10px;
+}
+.ecofi-map .leaflet-control-attribution a {
+  color: #9fd8d4;
+}
+.ecofi-map .leaflet-bar a {
+  background: #0f2638;
+  color: #f5efe3;
+  border-bottom-color: #153349;
+}
+.ecofi-map .leaflet-bar a:hover {
+  background: #153349;
+}
+.ecofi-marker {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+.ecofi-marker .dot {
+  position: absolute;
+  inset: 5px;
+  border-radius: 9999px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px rgba(10, 26, 40, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s ease;
+}
+.ecofi-marker.selected .dot {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.45), 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+.ecofi-marker .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  animation: pulse-ring 2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+.ecofi-tooltip.leaflet-tooltip {
+  background: #0f2638;
+  color: #f5efe3;
+  border: 1px solid #153349;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 4px 8px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.ecofi-tooltip.leaflet-tooltip-top::before {
+  border-top-color: #0f2638;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecofi-marker .ring,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}
+
+/* ---------- Print (investment brief) ---------- */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
