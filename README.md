@@ -15,6 +15,30 @@ qualified opportunities, and impact verification).
 > Organizations shown are **potential** partners named in the concept, not confirmed participants. Water-quality sites
 > show an anomaly that needs field sampling; no pollution is attributed to any company.
 
+## Live Links & Video
+
+- **Website:** https://ecofi-app.vercel.app/
+- **Pitch Deck:** https://ecofi-app.vercel.app/pitch
+- **Video (`استثمار البيئة في الظفرة.mp4`):** https://drive.google.com/file/d/1JEbcRJm1YFL-f3dP5Lrbw_GFTRz6NsSa/view?usp=drivesdk
+
+## Our Commitment to Al Dhafra Region
+
+Our project, Al Dhafra Investment Environment, is designed to be developed and implemented in Al Dhafra, directly addressing the region’s environmental challenges while creating sustainable economic and investment opportunities.
+
+Using Artificial Intelligence and automation, our platform will identify potential environmental problems at an early stage, analyse their impact, estimate the financial losses they may cause, and recommend practical solutions. More importantly, it will transform these challenges into investment opportunities by connecting environmental needs with companies, solution providers, investors, and relevant authorities.
+
+Our goal is to serve Al Dhafra first, while developing a scalable model that can benefit other regions across the UAE.
+
+We also believe that local communities must be part of this transformation. We aim to involve Al Dhafra’s youth in environmental monitoring, innovation, research, project implementation, and entrepreneurship, creating opportunities for them to contribute their knowledge and develop new business activities.
+
+Our team has previous collaboration experience in Al Dhafra through business activities associated with the Camel Festival. Through this experience, we gained familiarity with the region and established relationships with local youth. These connections give us a valuable foundation for engaging with the community, understanding local needs, and building future partnerships.
+
+We are not approaching Al Dhafra as an external market. We want to work within the region, collaborate with its people, engage local companies, and build solutions that deliver measurable environmental and financial value.
+
+Our vision is to make Al Dhafra a model for turning environmental challenges into investment opportunities, protecting natural resources while creating economic value and opportunities for its people.
+
+- **Reference:** https://www.mediaoffice.abudhabi/en/topic/al-dhafra-festival/
+
 ## Screens
 
 | Route | What it shows |
