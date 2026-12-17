@@ -25,7 +25,16 @@ Next steps: validate with real data from the relevant authorities for one challe
 
 ## First piece of your work (a link we can open)
 
-- Prototype: `https://<your-vercel-domain>/`
-- Pitch deck (slides): `https://<your-vercel-domain>/pitch`
+- Prototype: https://ecofi-app.vercel.app/
+- Pitch deck (slides): https://ecofi-app.vercel.app/pitch
 
 Both are served by the same Next.js app in this repository.
+
+## Who tested it and what we learned
+
+> **[TO BE FILLED BY TEAM BEFORE FINAL SUBMISSION — minimum 2 real testers]**
+
+| # | Tester (Name / Initials) | Role / Background | What they tested | Key feedback & what we learned |
+| --- | --- | --- | --- | --- |
+| 1 | _[Add real tester 1]_ | _[e.g., Farm owner / Environmental specialist / Student]_ | _[e.g., Map, 5-step site analysis, investment brief]_ | _[Write real observations and what changed]_ |
+| 2 | _[Add real tester 2]_ | _[e.g., Investor / Municipality / Community member]_ | _[e.g., Cost of inaction vs. project, pitch deck]_ | _[Write real observations and what changed]_ |
